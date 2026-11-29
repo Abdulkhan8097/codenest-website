@@ -27,6 +27,7 @@ export function headBlock(p) {
   const url = abs(p.path);
   const img = abs(seo.ogImage.path);
   return [
+    ...(seo.googleSiteVerification ? [`<meta name="google-site-verification" content="${esc(seo.googleSiteVerification)}">`] : []),
     `<title>${esc(p.title)}</title>`,
     `<meta name="description" content="${esc(p.description)}">`,
     `<meta name="robots" content="index,follow,max-image-preview:large">`,
