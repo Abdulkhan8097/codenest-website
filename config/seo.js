@@ -6,7 +6,7 @@
  * Reference: CodeNest website fixes
  */
 const CODENEST_SEO = {
-  baseUrl: "https://codenest-website-sigma.vercel.app",
+  baseUrl: "https://codeneststudio.vercel.app",
   siteName: "CodeNest Software Studio",
   googleSiteVerification: "vjWHcq9ZsvbryCw5IVB-an1Gh2rmBCaCCPQ6eqIY7BY", // Google Search Console HTML-tag verification; do not remove.
   locale: "en_IN",

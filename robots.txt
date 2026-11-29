@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://codenest-website-sigma.vercel.app/sitemap.xml
+Sitemap: https://codeneststudio.vercel.app/sitemap.xml
