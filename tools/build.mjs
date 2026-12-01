@@ -15,7 +15,7 @@ const require = createRequire(import.meta.url);
 const seo = require(join(root, "config/seo.js"));
 
 // Cache-busting versions (bump a value whenever the matching file changes).
-export const V = { css: "1.1", site: "1.0", contact: "1.0", siteConfig: "1.1", tracking: "1.0", analytics: "1.2", home: "1.4", demos: "1.3" };
+export const V = { css: "1.1", site: "1.0", contact: "1.0", siteConfig: "1.1", tracking: "1.1", analytics: "1.2", home: "1.4", demos: "1.3" };
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const abs = (path) => seo.baseUrl + path;
@@ -49,8 +49,9 @@ export function headBlock(p) {
     `<meta name="twitter:image" content="${img}">`,
     `<meta name="twitter:image:alt" content="${esc(seo.ogImage.alt)}">`,
     `<link rel="icon" href="/favicon.ico" sizes="48x48">`,
-    `<link rel="icon" type="image/svg+xml" href="${seo.logo}">`,
-    `<link rel="apple-touch-icon" href="/public/images/logo/apple-touch-icon.png">`
+    // Favicon files live in the site root (not /public). seo.logo stays for schema/brand use.
+    `<link rel="icon" type="image/svg+xml" href="/favicon.svg">`,
+    `<link rel="apple-touch-icon" href="/apple-touch-icon.png">`
   ].join("\n");
 }
 
@@ -144,7 +145,7 @@ function contentPath(p) {
 // navigation links stay root-absolute clean URLs (/about/).
 export function relAssets(html, path) {
   const pre = "../".repeat(path.split("/").filter(Boolean).length);
-  return html.replace(/((?:src|href)=")\/(assets\/|config\/|public\/|favicon\.ico)/g, (_, a, b) => a + pre + b);
+  return html.replace(/((?:src|href)=")\/(assets\/|config\/|public\/|favicon\.ico|favicon\.svg|apple-touch-icon\.png)/g, (_, a, b) => a + pre + b);
 }
 
 function buildPage(p) {
